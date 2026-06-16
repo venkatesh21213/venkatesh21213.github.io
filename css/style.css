@@ -1,0 +1,2409 @@
+﻿/*Bleak - Personal Portfolio Template*/
+/*Table of content
+---------
+font
+general
+button
+navbar
+home intro
+about resume
+portfolio
+blog
+contact
+footer
+comment
+---------*/
+/*general*/
+/* body {
+    font-family: 'Roboto', sans-serif;
+    background: #212121;
+    color: #fafafa;
+    font-size: 14px;
+    line-height: 22px;
+} */
+
+body {
+    background: url('../images/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    font-family: 'Roboto', sans-serif;
+    color: #fafafa;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(33, 33, 33, 0.75); /* Dark overlay with transparency */
+    z-index: -1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 110%;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    color: #fff;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+h2 {
+    font-size: 36px;
+}
+
+h3 {
+    font-size: 28px;
+}
+
+h4 {
+    font-size: 18px;
+}
+
+h5 {
+    font-size: 16px;
+}
+
+h6 {
+    font-size: 14px;
+}
+
+a {
+    color: #fff;
+}
+a:hover {
+    color: #fff;
+    text-decoration: none;
+}
+a:focus {
+    outline: 0;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+}
+
+.segments {
+    padding: 27px 0;
+}
+
+.section-title {
+    margin-bottom: 40px;
+    text-align: center;
+}
+.section-title h3 {
+    font-weight: 700;
+    color: #24FE41;
+        margin-bottom: 60px;
+        margin-top: 20px;
+}
+.section-title.section-title-left {
+    text-align: left;
+}
+
+.title-resume {
+    text-align: left;
+}
+.title-resume h3 {
+    color: #24FE41;
+    font-size: 22px;
+    font-weight: 300;
+    display: inline-block;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.title-resume h2 {
+    font-size: 50px;
+    font-weight: 900;
+}
+.title-resume h2 span {
+    color: #24FE41;
+}
+
+
+
+
+
+
+
+/* Glass Morphism Effect */
+.box-content {
+    background: rgba(38, 38, 38, 0.4); /* Semi-transparent background */
+    backdrop-filter: blur(15px); /* Blur effect */
+    -webkit-backdrop-filter: blur(15px); /* For Safari */
+    border-radius: 12px; /* Rounded corners */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); /* Soft shadow */
+    transition: all 0.3s ease; /* Smooth transition */
+    padding: 40px;
+}
+
+/* Hover Effect */
+.box-content:hover {
+    background: rgba(38, 38, 38, 0.6); /* Darker on hover */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+    transform: translateY(-5px); /* Slight lift on hover */
+}
+
+/* Optional: Add a gradient border for extra flair
+.box-content::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #24FE41, #00c6ff);
+    border-radius: 14px;
+    z-index: -1;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}*/
+
+.box-content:hover::before {
+    opacity: 0.6; /* More visible on hover */
+}
+
+
+
+
+/*button default*/
+.button {
+  background: #00aeff;
+
+    color: #fff;
+    border: 0;
+    margin-top: 50px;
+    border-radius: 2px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 16px;
+    overflow: hidden;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    z-index: 99;
+}
+.button:hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: #262626;
+    animation: titles 0.4s cubic-bezier(0.25, 0.61, 1, 0.47) forwards;
+    transform: translateY(100%);
+    animation-delay: .1s;
+    z-index: -1000;
+}
+
+@keyframes buttons {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(-100%);
+    }
+}
+/*navbar*/
+.navbar {
+    margin: 27px 0;
+
+    color: #fff;
+    padding: 8px 40px;
+    transition: all .5s ease;
+}
+
+.navbar .navbar-brand h2 {
+    font-weight: 900;
+    background: -webkit-linear-gradient(left, #24FE41, #24FE41);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.navbar .navbar-nav .nav-item .nav-link {
+    color: white;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding-left: 12px;
+    padding-right: 12px;
+    hover:
+    transition: all .4s ease;
+}
+
+.navbar.fix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: #262626;
+    margin-top: 0;
+    box-shadow: 0px 5px 10px 3px rgba(0, 0, 0, 0.2);
+    transition: all .5s ease;
+}
+
+/*home intro*/
+.home-intro .intro-content {
+    position: relative;
+    margin-top: -15px;
+}
+.home-intro .intro-content .intro-caption {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.home-intro .intro-content .intro-caption span.hello-text {
+    font-size: 24px;
+    display: block;
+    font-weight: lighter;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    position: relative;
+    text-transform: uppercase;
+    color: #fefefe; /* Added specific color */
+}
+/* New Container */
+.typed-text-container {
+    display: inline-flex;
+    align-items: center;
+    min-height: 60px; /* Prevent layout shift */
+    position: relative;
+    margin: 10px 0; /* Maintain spacing */
+}
+
+@media (max-width: 768px) {
+    .typed-text-container {
+        min-height: 45px;
+    }
+}
+
+/* Add these new rules */
+.intro-caption {
+    position: relative;
+    overflow: visible;
+}
+
+.intro-styling, .social-icons {
+    position: relative;
+    z-index: 1;
+}
+
+/* Updated Typing Text */
+.typed-text {
+    font-size: 50px; /* Reduced from 200px */
+    font-weight: 900;
+    line-height: 2;
+    letter-spacing: 20em;
+    display: inline-block;
+    vertical-align: baseline;
+    background: none !important;
+    position: relative;
+    color: #00c6ff; /* Added color property */
+}
+.home-intro .intro-content .intro-image {
+    filter: drop-shadow(-3px 17px 8px rgba(0, 0, 0, 0.3));
+}
+.home-intro .intro-content .intro-image img {
+    width: 100%;
+    clip-path: circle(50% at 50% 50%);
+    filter: grayscale(10%);
+}
+
+/*about*/
+.about .box-content {
+    padding: 0;
+}
+.about .box-content p {
+    margin: 0;
+}
+.about .content-left {
+    padding: 40px;
+}
+.about .content-left .content h2 {
+    font-size: 50px;
+    font-weight: 900;
+    margin-bottom: 30px;
+}
+.about .content-right {
+    background: url(../images/about.jpg);
+    background-size: cover;
+    background-position: 100% 100%;
+    height: 100%;
+    border-radius: 0 3px 3px 0;
+}
+
+/*resume*/
+.resume .timeline {
+    position: relative;
+    list-style-type: none;
+}
+.resume .timeline::before {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    z-index: 400;
+    background: #fff;
+}
+.resume .timeline ul {
+    list-style-type: none;
+}
+.resume .timeline ul li {
+    margin-bottom: 20px;
+}
+.resume .timeline > li {
+    margin-bottom: 30px;
+    padding-left: 30px;
+}
+.resume .timeline > li:last-child {
+    margin-bottom: 0;
+}
+.resume .timeline > li::before {
+    content: '';
+    background: #fff;
+    display: inline-block;
+    position: absolute;
+    border-radius: 50%;
+    left: -7px;
+    width: 16px;
+    height: 16px;
+    z-index: 400;
+}
+.resume .timeline > li h4 {
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+.resume .my-skill .content-right .card {
+    background: transparent;
+    border: 0;
+}
+.resume .my-skill .content-right .card .card-header {
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+.resume .my-skill .content-right .card .card-header h2 .btn {
+    padding: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+}
+.resume .my-skill .content-right .card .card-header h2 .btn:hover {
+    text-decoration: none;
+}
+.resume .my-skill .content-right .card .card-header h2 .btn:focus {
+    text-decoration: none;
+}
+.resume .my-skill .content-right .card .card-header h2 .btn i {
+    color: #fff;
+    margin-right: 15px;
+    font-size: 16px;
+    position: relative;
+    top: -2px;
+}
+.resume .my-skill .content-right .card .card-body {
+    padding-left: 32px;
+}
+.resume .my-skill .content-right .card .card-body ul li {
+    margin-bottom: 20px;
+}
+.resume .my-skill .content-right .card .card-body ul li:last-child {
+    margin-bottom: 0;
+}
+.resume .my-skill .content-right .skill-title span {
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+.resume .my-skill .content-right .progress {
+    height: 5px;
+    border-radius: 0;
+    background: #414141;
+}
+.resume .my-skill .content-right .progress .progress-bar {
+    background: #d61a5e;
+    background: -moz-linear-gradient(left, #d61a5e 0%, #24FE41 100%);
+    background: -webkit-linear-gradient(left, #d61a5e 0%, #24FE41 100%);
+    background: linear-gradient(to right, #1abfd6 0%, #24FE41 100%);
+}
+.resume .owl-theme .owl-dots .owl-dot span {
+    margin: 5px 10px;
+    background: #515151;
+}
+.resume .owl-theme .owl-dots .owl-dot.active span {
+    background: #24FE41;
+}
+.resume .owl-theme .owl-nav.disabled + .owl-dots {
+    margin-top: 50px;
+}
+
+/*portfolio*/
+.portfolio .row .col-md-4 {
+    padding: 15px;
+}
+.portfolio .portfolio-filter-menu {
+    margin-bottom: 30px;
+    text-align: center;
+}
+.portfolio .portfolio-filter-menu ul li {
+    display: inline-block;
+    margin: 0 15px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 1px;
+    transition: .4s ease-in-out;
+}
+.portfolio .portfolio-filter-menu ul li span {
+    z-index: 99;
+    position: relative;
+}
+.portfolio .portfolio-filter-menu ul li span::after {
+    content: "";
+    height: 0;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    position: absolute;
+    transition: all 0.3s ease 0s;
+    -webkit-transition: all 0.3s ease 0s;
+    z-index: -1000;
+}
+.portfolio .portfolio-filter-menu ul li span:hover {
+    color: #24FE41;
+}
+.portfolio .portfolio-filter-menu ul li span:hover::after {
+    height: 10px;
+    background: #525252;
+}
+.portfolio .portfolio-filter-menu ul li.active {
+    color: #24FE41;
+}
+.portfolio .content-image {
+    position: relative;
+}
+.portfolio .content-image:hover .image-overlay {
+    opacity: 1;
+}
+.portfolio .content-image:hover .portfolio-caption .title::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: #24FE41;
+    background: -moz-linear-gradient(-45deg, #24FE41 0%, #d61a5e 100%);
+    background: -webkit-linear-gradient(-45deg, #24FE41 0%, #d61a5e 100%);
+    background: linear-gradient(to right, #1abfd6 0%, #24FE41);
+    animation: titles 600ms cubic-bezier(0.45, 0.81, 0.83, 0.18) forwards;
+    transform: translateY(101%);
+    animation-delay: .1s;
+}
+.portfolio .content-image:hover .portfolio-caption .title h4 {
+    opacity: 1;
+}
+.portfolio .content-image:hover .portfolio-caption .subtitle::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: #24FE41;
+    background: -moz-linear-gradient(-45deg, #24FE41 0%, #d61a5e 100%);
+    background: -webkit-linear-gradient(-45deg, #24FE41 0%, #d61a5e 100%);
+   background: linear-gradient(to right, #1abfd6 0%, #24FE41);
+    animation: titles 500ms cubic-bezier(0.45, 0.81, 0.83, 0.18) forwards;
+    transform: translateY(101%);
+    animation-delay: .5s;
+}
+.portfolio .content-image:hover .portfolio-caption .subtitle span {
+    opacity: 1;
+}
+.portfolio .content-image img {
+    width: 100%;
+    border-radius: 3px;
+}
+.portfolio .content-image .portfolio-caption {
+    position: absolute;
+    left: 30px;
+    bottom: 30px;
+    right: 30px;
+}
+.portfolio .content-image .portfolio-caption .title {
+    overflow: hidden;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    transition-duration: .4s;
+    transition-delay: .4s;
+}
+.portfolio .content-image .portfolio-caption .title h4 {
+    font-size: 20px;
+    font-weight: 700;
+    transition-duration: .1s;
+    transition-delay: 750ms;
+    opacity: 0;
+    line-height: 24px;
+}
+.portfolio .content-image .portfolio-caption .subtitle {
+    overflow: hidden;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    transition-duration: .4s;
+    transition-delay: .4s;
+}
+.portfolio .content-image .portfolio-caption .subtitle span {
+    transition-duration: .1s;
+    transition-delay: 700ms;
+    opacity: 0;
+}
+.portfolio .content-image .image-overlay {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 3px;
+    opacity: 0;
+    transition: all .5s ease;
+}
+
+@keyframes titles {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(-101%);
+    }
+}
+@keyframes subtitles {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(-101%);
+    }
+}
+/*blog*/
+.blog .content {
+    background: #262626;
+    border-radius: 3px;
+    margin-bottom: 30px; /* Added spacing between projects */
+    height: calc(100% - 30px); /* Equal height containers */
+}
+.blog .content:hover img {
+    -moz-transform: scale(1.03);
+    -webkit-transform: scale(1.03);
+    transform: scale(1.03);
+
+}
+.blog .content .image {
+    overflow: hidden;
+    height: 250px;
+    margin-bottom: 20px;
+}
+.blog .content .image img {
+  width: 100%;
+     height: 100%;
+     object-fit: cover; /* Ensures proper cropping */
+     object-position: center; /* Centers the image */
+     transition: transform 0.5s ease;
+}
+.blog .content .blog-title {
+    padding: 20px;
+}
+.blog .content .blog-title h4 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 35px;
+}
+.blog .content .blog-title h4 a {
+    transition: all .2s ease;
+}
+.blog .content .blog-title h4 a:hover {
+    color: #24FE41;
+}
+.blog .content .blog-title .date {
+    font-weight: 500;
+}
+.blog .content .blog-title .date i {
+    margin: 0 10px;
+    font-size: 7px;
+    vertical-align: middle;
+    color: #525252;
+}
+.blog .content .blog-title .date span {
+    color: #24FE41;
+    font-size: 14px;
+    position: relative;
+    z-index: 99;
+}
+.blog .content .blog-title .date span::after {
+    content: "";
+    height: 0;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    position: absolute;
+    transition: all 0.3s ease 0s;
+    -webkit-transition: all 0.3s ease 0s;
+    z-index: -1000;
+}
+.blog .content .blog-title .date span:hover::after {
+    height: 10px;
+    background: #525252;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .blog .content .image {
+        height: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .blog .content .image {
+        height: 150px;
+    }
+}
+/*contact*/
+.contact .content-left h2 {
+    font-size: 50px;
+    font-weight: 900;
+    margin-bottom: 50px;
+}
+.contact .content-left ul li {
+    display: inline-block;
+    margin-right: 40px;
+}
+.contact .content-left ul li a i {
+    font-size: 20px;
+    transition: all .2s ease;
+}
+.contact .content-left ul li:hover a i {
+    color: #525252;
+}
+.contact .content-left ul li:last-child {
+    margin-right: 0;
+}
+.contact .content-right .row {
+    margin-bottom: 30px;
+}
+.contact .content-right .row:last-child {
+    margin-bottom: 0;
+}
+.contact .content-right .row .form-control {
+    border: 0;
+    border-bottom: 1px solid #525252;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    color: #fff;
+}
+.contact .content-right .row .form-control:hover {
+    border-color: #24FE41;
+}
+.contact .content-right .row .form-control:focus {
+    outline: 0;
+    box-shadow: none;
+    border-color: #24FE41;
+}
+.contact .content-right .button {
+    margin-top: 30px;
+}
+.intro-styling{
+  text-align: justify;
+
+   color: #78ffd6;
+  padding-right: 150px;
+  padding-top: 10px;
+
+}
+
+/*footer*/
+.footer {
+    text-align: center;
+}
+.footer p {
+    margin-bottom: 0;
+}
+
+/*responsive*/
+@media (max-width: 768px) {
+    .box-content {
+        padding: 30px;
+    }
+
+    .section-title {
+        margin-bottom: 30px;
+    }
+    .section-title h3 {
+        font-size: 22px;
+    }
+
+    .button {
+        margin-top: 30px;
+    }
+
+    .navbar {
+        padding: 8px 30px;
+    }
+    .navbar.navbar-dark .navbar-toggler {
+        border: 0;
+        background: #333;
+    }
+    .navbar.navbar-dark .navbar-toggler:focus {
+        outline: 0;
+    }
+    .navbar .navbar-nav .nav-item .nav-link {
+        padding-left: 0;
+    }
+
+    .home-intro .intro-content .intro-caption span {
+        display: inline-block;
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+    .home-intro .intro-content .intro-caption h2 {
+        font-size: 40px;
+        line-height: 60px;
+    }
+
+
+
+
+
+    .about .content-left .content h2 {
+        font-size: 40px;
+    }
+
+    .resume .content-left .title-resume h2 {
+        font-size: 40px;
+    }
+
+    .portfolio .content-image .portfolio-caption {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        right: 10px;
+        text-align: center;
+    }
+
+    .blog .content .blog-title h4 {
+        font-size: 22px;
+    }
+
+    .contact .content-left h2 {
+        font-size: 40px;
+    }
+    .contact .content-right .button {
+        margin-top: 0;
+    }
+}
+@media (max-width: 640px) {
+    .home-intro .intro-content .intro-caption {
+        display: contents;
+    }
+    .home-intro .intro-content .intro-image {
+        display: none;
+    }
+
+    .about .content-right {
+        display: none;
+    }
+
+    .resume .timeline::before {
+        position: absolute;
+        left: 7px;
+    }
+    .resume .timeline li::before {
+        position: absolute;
+        left: 0;
+    }
+    .resume .content-left {
+        margin-bottom: 30px;
+    }
+
+    .portfolio .content-image .portfolio-caption {
+        display: inline-table;
+        margin: 0 auto;
+    }
+    .portfolio .content-image .portfolio-caption .title {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .blog .content {
+        margin-bottom: 30px;
+    }
+    .blog .content.no-mb {
+        margin-bottom: 0;
+    }
+
+    .contact .content-left {
+        margin-bottom: 30px;
+    }
+    .contact .content-left h2 {
+        margin-bottom: 40px;
+    }
+}
+@media (max-width: 630px) {
+    .home-intro .intro-content .row {
+        text-align: center;
+    }
+    .home-intro .intro-content .row .intro-caption h2 {
+        font-size: 32px;
+    }
+
+    .about .content-left {
+        text-align: center;
+    }
+    .about .content-left .section-title-left {
+        text-align: center;
+    }
+    .about .content-left .content h2 {
+        font-size: 32px;
+    }
+
+    .resume .content-left .title-resume h2 {
+        font-size: 32px;
+    }
+
+    .contact .content-left h2 {
+        font-size: 32px;
+    }
+}
+
+/* Social Media Icons Styling */
+.social-icons {
+    display: inline-flex; /* Align icons horizontally */
+    align-items: center; /* Center icons vertically */
+    margin-left: 20px; /* Space between button and icons */
+}
+
+.social-icons a {
+    margin-right: 10px; /* Space between icons */
+    transition: transform 0.3s ease;
+}
+
+.social-icons a:last-child {
+    margin-right: 0; /* Remove margin for the last icon */
+}
+
+.social-icons a:hover {
+    transform: scale(1.1); /* Slightly enlarge icons on hover */
+}
+
+.social-icon {
+    width: 45px; /* Set icon size */
+    height: 45px; /* Set icon size */
+
+}
+
+.social-icon:hover {
+    filter: brightness(1) invert(0); /* Restore original color on hover */
+}
+
+
+
+/* Typing Animation */
+.typed-text {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.5px; /* Increased from -0.03em */
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    padding-right: 2px; /* Space for cursor */
+}
+
+/* Updated */
+.cursor {
+    position: absolute;
+    left: 100%; /* Start at text end */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 1.2em;
+    background: currentColor;
+    animation: blink 1s infinite;
+}
+
+
+
+@media (max-width: 768px) {
+    .typed-text {
+        font-size: 32px;
+        letter-spacing: 1px;
+        padding-right: 8px;
+    }
+
+    .cursor {
+        height: 0.9em;
+        margin-left: -6px;
+        top: -2px;
+    }
+}
+
+@media (max-width: 480px) {
+    .typed-text {
+        font-size: 24px;
+        padding-right: 6px;
+    }
+
+    .cursor {
+        width: 2px;
+        margin-left: -4px;
+    }
+}
+/* New */
+@keyframes blink {
+    0%, 100% { opacity: 1 }
+    50% { opacity: 0 }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Portfolio Updates */
+.portfolio .content-image {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    height: 0;
+    padding-bottom: 100%; /* Creates square aspect ratio */
+}
+
+.portfolio .image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.portfolio .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures images fill container while maintaining aspect ratio */
+    transition: transform 0.5s ease;
+}
+
+
+.portfolio .content-image:hover .image-container img {
+    transform: scale(1.05);
+}
+
+/* Figma Link Styling */
+.figma-link {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #000;
+    border-radius: 4px;
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(36, 254, 65, 0.3);
+}
+
+.figma-link:hover {
+    background: #24FE41;
+    color: #000;
+    border-color: #24FE41;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .portfolio .content-image {
+        padding-bottom: 80%; /* Slightly taller on medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio .content-image {
+        padding-bottom: 100%; /* Square again on mobile */
+    }
+
+    .portfolio-caption {
+        padding: 15px;
+    }
+
+    .portfolio-caption h4 {
+        font-size: 16px;
+    }
+}
+
+/* Ensure filter buttons are visible on mobile */
+.portfolio-filter-menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.portfolio-filter-menu li {
+    margin: 5px 10px;
+}
+
+
+
+
+.contact-email a {
+    color: #24FE41;
+    font-size: 18px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-email a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+/* ============================
+   Mini Game: Catch the Star
+   ============================ */
+.game .box-content {
+    text-align: center;
+}
+.game .game-intro {
+    color: #888;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+.game .game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.game .game-stats .stat {
+    background: #f7f7f7;
+    border-radius: 10px;
+    padding: 12px 24px;
+    min-width: 100px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    font-weight: 600;
+    color: #222;
+    font-size: 20px;
+}
+.game .game-stats .stat-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #999;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+#game-board {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    cursor: crosshair;
+}
+#game-board::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 60%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 10% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 55% 15%, #fff, transparent);
+    opacity: 0.6;
+    pointer-events: none;
+}
+#game-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(2px);
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+#game-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+#game-overlay .game-msg {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 22px;
+    font-weight: 600;
+}
+.game-star {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 38px;
+    line-height: 44px;
+    text-align: center;
+    transition: transform 0.1s ease;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+    animation: starPulse 1s ease-in-out infinite;
+}
+.game-star:hover {
+    transform: scale(1.2);
+}
+.game-star.popped {
+    animation: starPop 0.3s ease-out forwards;
+    pointer-events: none;
+}
+@keyframes starPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+}
+@keyframes starPop {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+.score-pop {
+    position: absolute;
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 22px;
+    pointer-events: none;
+    animation: floatUp 0.7s ease-out forwards;
+    text-shadow: 0 0 6px rgba(0,0,0,0.6);
+}
+@keyframes floatUp {
+    0%   { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-40px); opacity: 0; }
+}
+@media (max-width: 576px) {
+    #game-board { height: 300px; }
+    .game-star { width: 38px; height: 38px; font-size: 32px; line-height: 38px; }
+}
+/* ============================================
+   Resume â€” interactive motion & color upgrade
+   ============================================ */
+/* Section title â€” animated gradient */
+.resume .section-title h3 {
+    background: linear-gradient(90deg, #1abfd6 0%, #24FE41 50%, #7C5CFF 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    animation: resumeGradient 5s ease infinite;
+}
+.resume .title-resume h2 span {
+    background: linear-gradient(90deg, #1abfd6, #24FE41, #7C5CFF);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    animation: resumeGradient 4s ease infinite;
+}
+@keyframes resumeGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+/* Timeline â€” colored line + animated entries */
+.resume .timeline::before {
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #1abfd6 0%, #24FE41 50%, #7C5CFF 100%);
+    box-shadow: 0 0 12px rgba(36, 254, 65, 0.35);
+}
+.resume .timeline > li {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: transform 0.35s ease, color 0.3s ease;
+}
+.resume .owl-item.active .content.is-active .timeline > li {
+    animation: resumeSlideIn 0.55s cubic-bezier(.22,1,.36,1) forwards;
+}
+.resume .content.is-active .timeline > li:nth-child(1) { animation-delay: 0.05s; }
+.resume .content.is-active .timeline > li:nth-child(2) { animation-delay: 0.18s; }
+.resume .content.is-active .timeline > li:nth-child(3) { animation-delay: 0.31s; }
+.resume .content.is-active .timeline > li:nth-child(4) { animation-delay: 0.44s; }
+.resume .content.is-active .timeline > li:nth-child(5) { animation-delay: 0.57s; }
+@keyframes resumeSlideIn {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+/* Pulsing timeline dot */
+.resume .timeline > li::before {
+    background: #24FE41;
+    box-shadow: 0 0 0 0 rgba(36, 254, 65, 0.7);
+    animation: resumeDotPulse 2.2s ease-in-out infinite;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+@keyframes resumeDotPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(36, 254, 65, 0.6); }
+    50%      { box-shadow: 0 0 0 10px rgba(36, 254, 65, 0); }
+}
+.resume .timeline > li:hover {
+    transform: translateX(6px);
+}
+.resume .timeline > li:hover::before {
+    background: #7C5CFF;
+    transform: scale(1.25);
+}
+.resume .timeline > li:hover h4 {
+    color: #24FE41;
+}
+.resume .timeline > li h4 {
+    transition: color 0.3s ease;
+}
+/* Skills accordion cards â€” hover & icon spin */
+.resume .my-skill .content-right .card {
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.resume .my-skill .content-right .card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateX(4px);
+}
+.resume .my-skill .content-right .card .card-header h2 .btn i {
+    color: #24FE41;
+    transition: transform 0.5s ease, color 0.3s ease;
+}
+.resume .my-skill .content-right .card .card-header h2 .btn:hover i {
+    transform: rotate(360deg);
+    color: #7C5CFF;
+}
+/* Progress bars â€” animated fill + shimmer */
+.resume .my-skill .content-right .progress {
+    height: 8px;
+    border-radius: 50px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+}
+.resume .my-skill .content-right .progress .progress-bar {
+    border-radius: 50px;
+    width: 0;
+    transition: width 1.4s cubic-bezier(.22, 1, .36, 1);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #1abfd6 0%, #24FE41 60%, #7C5CFF 100%);
+}
+.resume .my-skill .content-right .progress .progress-bar::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: translateX(-100%);
+    animation: resumeShimmer 2.4s linear infinite;
+}
+@keyframes resumeShimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+/* Owl dots â€” animated active pill */
+.resume .owl-theme .owl-dots .owl-dot span {
+    width: 10px;
+    height: 10px;
+    transition: all 0.35s ease;
+}
+.resume .owl-theme .owl-dots .owl-dot.active span {
+    width: 30px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #1abfd6, #24FE41);
+    box-shadow: 0 0 10px rgba(36, 254, 65, 0.5);
+}
+/* Subtle float on the title block */
+.resume .title-resume h2 {
+    transition: transform 0.4s ease;
+}
+.resume .content-left:hover .title-resume h2 {
+    transform: translateY(-3px);
+}
+/* ============================================
+   Resume â€” Animated Stat Counters (stunning)
+   ============================================ */
+/* The whole resume section gets a subtle moving glow backdrop */
+.resume {
+    position: relative;
+    overflow: hidden;
+}
+.resume::before,
+.resume::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.18;
+    z-index: 0;
+    pointer-events: none;
+}
+.resume::before {
+    top: -120px;
+    left: -100px;
+    background: radial-gradient(circle, #1abfd6 0%, transparent 70%);
+    animation: resumeOrb 14s ease-in-out infinite;
+}
+.resume::after {
+    bottom: -140px;
+    right: -120px;
+    background: radial-gradient(circle, #7C5CFF 0%, transparent 70%);
+    animation: resumeOrb 18s ease-in-out infinite reverse;
+}
+@keyframes resumeOrb {
+    0%, 100% { transform: translate(0, 0)     scale(1); }
+    50%      { transform: translate(40px,30px) scale(1.15); }
+}
+.resume .container { position: relative; z-index: 1; }
+/* Stats row */
+.resume-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 45px;
+}
+.stat-card {
+    position: relative;
+    padding: 22px 18px;
+    text-align: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow: hidden;
+    isolation: isolate;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.stat-card::before {
+    /* gradient border via mask */
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #1abfd6, #24FE41, #7C5CFF, #FF2E63);
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    animation: statBorder 6s ease infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+@keyframes statBorder {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(26, 191, 214, 0.2),
+                0 0 0 1px rgba(36, 254, 65, 0.15) inset;
+}
+/* Reveal stat cards when slide is active (stagger) */
+.resume .owl-item.active .content.is-active .resume-stats .stat-card {
+    animation: statReveal 0.6s cubic-bezier(.22,1,.36,1) forwards;
+}
+.resume .content.is-active .resume-stats .stat-card:nth-child(1) { animation-delay: 0.05s; }
+.resume .content.is-active .resume-stats .stat-card:nth-child(2) { animation-delay: 0.18s; }
+.resume .content.is-active .resume-stats .stat-card:nth-child(3) { animation-delay: 0.31s; }
+@keyframes statReveal {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+/* The big animated number */
+.stat-num {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #1abfd6 0%, #24FE41 50%, #7C5CFF 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(36, 254, 65, 0.15);
+    animation: resumeGradient 4s ease infinite;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+}
+.stat-card.is-counting .stat-num {
+    animation: resumeGradient 4s ease infinite, numberPop 0.55s ease;
+}
+@keyframes numberPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+.stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+/* Mobile: stack stats nicely */
+@media (max-width: 576px) {
+    .resume-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+    .stat-num { font-size: 36px; }
+}
+/* ============================================
+   Resume â€” Compact layout (fit-to-viewport fix)
+   ============================================ */
+/* Tighter section padding so resume fits in one screen */
+.resume.segments {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+/* Compact stat banner */
+.resume-stats {
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.stat-card {
+    padding: 14px 12px;
+    border-radius: 12px;
+}
+.stat-num {
+    font-size: 30px;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+.stat-label {
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
+}
+/* Compact timeline spacing inside the carousel slides */
+.resume .timeline > li {
+    margin-bottom: 18px;
+    padding-left: 26px;
+}
+.resume .timeline > li h4 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+.resume .timeline > li span {
+    font-size: 13px;
+}
+/* Compact title-resume heading */
+.resume .title-resume h2 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+/* Compact owl-dot spacing */
+.resume .owl-theme .owl-nav.disabled + .owl-dots {
+    margin-top: 22px;
+}
+/* Compact skills */
+.resume .my-skill .content-right .card {
+    padding: 4px 8px;
+    margin-bottom: 4px;
+}
+.resume .my-skill .content-right .card .card-header h2 .btn {
+    font-size: 18px;
+}
+.resume .my-skill .content-right .skill-title span {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+.resume .my-skill .content-right .card .card-body ul li {
+    margin-bottom: 12px;
+}
+.resume .my-skill .content-right .card .card-body {
+    padding-left: 24px;
+}
+@media (max-width: 768px) {
+    .resume.segments { padding-top: 45px; padding-bottom: 45px; }
+    .stat-num { font-size: 26px; }
+    .resume .title-resume h2 { font-size: 24px; }
+}
+/* ============================================
+   Resume â€” Boxless Stat Counters (final)
+   Reverts compact squish + removes stat-card boxes.
+   Numbers float on background with subtle dividers.
+   ============================================ */
+/* Restore comfortable section padding */
+.resume.segments {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+/* Restore comfortable spacing */
+.resume-stats {
+    gap: 0;
+    margin-bottom: 50px;
+    padding: 10px 0 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* Strip the box completely */
+.stat-card {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 18px 10px;
+    border-radius: 0;
+    box-shadow: none !important;
+    isolation: auto;
+    position: relative;
+}
+.stat-card::before { display: none !important; }     /* kills the gradient border ring */
+.stat-card::after  {                                  /* slim divider between columns */
+    content: "";
+    position: absolute;
+    top: 22%;
+    bottom: 22%;
+    right: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(124, 92, 255, 0.45), rgba(36, 254, 65, 0.45), transparent);
+}
+.stat-card:last-child::after { display: none; }
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: none !important;
+}
+.stat-card:hover .stat-num {
+    text-shadow: 0 0 40px rgba(36, 254, 65, 0.45);
+}
+/* Bigger, more dramatic numbers since boxes are gone */
+.stat-num {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 30px rgba(36, 254, 65, 0.18);
+    transition: text-shadow 0.4s ease;
+}
+.stat-label {
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.55);
+}
+/* Restore timeline spacing */
+.resume .timeline > li {
+    margin-bottom: 28px;
+    padding-left: 30px;
+}
+.resume .timeline > li h4 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.resume .timeline > li span {
+    font-size: 14px;
+}
+.resume .title-resume h2 {
+    font-size: 34px;
+    line-height: 1.25;
+}
+.resume .my-skill .content-right .card .card-body ul li {
+    margin-bottom: 18px;
+}
+.resume .my-skill .content-right .card .card-body {
+    padding-left: 32px;
+}
+.resume .owl-theme .owl-nav.disabled + .owl-dots {
+    margin-top: 40px;
+}
+/* Mobile: stack stats with horizontal divider instead of vertical */
+@media (max-width: 576px) {
+    .resume.segments { padding-top: 60px; padding-bottom: 60px; }
+    .stat-num { font-size: 44px; }
+    .stat-card::after {
+        top: auto;
+        right: 15%;
+        left: 15%;
+        bottom: 0;
+        height: 1px;
+        width: auto;
+        background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.55), rgba(36, 254, 65, 0.55), transparent);
+    }
+}
+/* ============================================
+   Resume — Narrow centered stats strip
+   ============================================ */
+.resume-stats {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 991px) {
+    .resume-stats { max-width: 520px; }
+}
+@media (max-width: 576px) {
+    .resume-stats { max-width: 100%; }
+}
+/* ============================================
+   Resume — Vertical stacked counter layout
+   ============================================ */
+.resume-stats {
+    display: flex;
+    flex-direction: column;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 50px;
+    padding: 0;
+    border-top: none;
+    border-bottom: none;
+    gap: 0;
+}
+.stat-card {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    padding: 18px 6px;
+    gap: 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+}
+.stat-card:first-child { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.stat-card::after {
+    /* horizontal gradient divider, overlays the white border */
+    top: auto;
+    bottom: -1px;
+    left: 10%;
+    right: 10%;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.55), rgba(36, 254, 65, 0.55), transparent);
+}
+.stat-card:last-child::after { display: block; }   /* keep the last divider visible too */
+.stat-card:last-child       { border-bottom: none; }
+.stat-num {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 0;
+    min-width: 130px;
+    text-align: right;
+    flex: 0 0 auto;
+}
+.stat-label {
+    font-size: 12px;
+    letter-spacing: 2.2px;
+    line-height: 1.3;
+    flex: 1 1 auto;
+}
+/* Reveal animation: slide in from left for vertical layout */
+.resume .owl-item.active .content.is-active .resume-stats .stat-card {
+    animation: statRevealVertical 0.55s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes statRevealVertical {
+    from { opacity: 0; transform: translateX(-18px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 576px) {
+    .resume-stats { max-width: 100%; }
+    .stat-num { font-size: 44px; min-width: 100px; }
+    .stat-card { gap: 16px; padding: 14px 4px; }
+}
+/* ============================================
+   Resume — Restore horizontal boxless w/ vertical lines
+   ============================================ */
+.resume-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    flex-direction: row;
+    max-width: 620px;
+    margin: 0 auto 50px;
+    padding: 10px 0 6px;
+    gap: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.stat-card {
+    display: block;
+    text-align: center;
+    padding: 18px 10px;
+    gap: 0;
+    border: 0 !important;
+    position: relative;
+}
+.stat-card::after {
+    /* vertical divider line between columns */
+    content: "";
+    position: absolute;
+    top: 22%;
+    bottom: 22%;
+    right: 0;
+    left: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, transparent, rgba(124, 92, 255, 0.55), rgba(36, 254, 65, 0.55), transparent);
+}
+.stat-card:last-child::after { display: none; }
+.stat-num {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    min-width: 0;
+    text-align: center;
+}
+.stat-label {
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    line-height: 1.3;
+    text-align: center;
+}
+/* Reveal: fade-up stagger (original) */
+.resume .owl-item.active .content.is-active .resume-stats .stat-card {
+    animation: statReveal 0.6s cubic-bezier(.22,1,.36,1) forwards;
+}
+@media (max-width: 991px) { .resume-stats { max-width: 520px; } }
+@media (max-width: 576px) {
+    .resume-stats {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+    }
+    .stat-num { font-size: 44px; }
+    .stat-card::after {
+        top: auto;
+        bottom: 0;
+        left: 15%;
+        right: 15%;
+        width: auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.55), rgba(36, 254, 65, 0.55), transparent);
+    }
+}
+/* ============================================
+   Resume Skills — Make expandable accordion obvious
+   ============================================ */
+/* Pulsing hint above the accordion */
+.skills-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+    border-radius: 20px;
+    background: rgba(36, 254, 65, 0.08);
+    border: 1px solid rgba(36, 254, 65, 0.25);
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    font-weight: 600;
+    animation: hintPulse 2.4s ease-in-out infinite;
+}
+.skills-hint i {
+    color: #24FE41;
+    font-size: 13px;
+    animation: hintTap 1.6s ease-in-out infinite;
+}
+@keyframes hintPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(36, 254, 65, 0.35); }
+    50%      { box-shadow: 0 0 0 8px rgba(36, 254, 65, 0);   }
+}
+@keyframes hintTap {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(2px, -2px); }
+}
+/* Make the accordion button look clickable */
+.resume .my-skill .content-right .card .card-header h2 .btn {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    padding: 8px 12px !important;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s ease, color 0.3s ease, padding-left 0.3s ease;
+}
+.resume .my-skill .content-right .card .card-header h2 .btn:hover {
+    background: rgba(36, 254, 65, 0.07);
+    padding-left: 18px !important;
+    text-decoration: none;
+}
+.resume .my-skill .content-right .card .card-header h2 .btn:focus {
+    box-shadow: none;
+    outline: none;
+}
+/* Chevron indicator on the right - rotates when expanded */
+.resume .my-skill .content-right .card .card-header h2 .btn::after {
+    content: "\f078"; /* fa-chevron-down */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-left: auto;
+    font-size: 13px;
+    color: #24FE41;
+    transition: transform 0.4s cubic-bezier(.22,1,.36,1), color 0.3s ease;
+    transform: rotate(-180deg); /* expanded state */
+}
+.resume .my-skill .content-right .card .card-header h2 .btn.collapsed::after {
+    transform: rotate(0deg);    /* collapsed state */
+}
+.resume .my-skill .content-right .card .card-header h2 .btn.collapsed::after {
+    color: #7C5CFF;
+}
+/* Wiggle hint on the chevron of collapsed cards */
+.resume .my-skill .content-right .card .card-header h2 .btn.collapsed::after {
+    animation: chevronWiggle 2.8s ease-in-out infinite;
+}
+@keyframes chevronWiggle {
+    0%, 92%, 100% { transform: rotate(0deg) translateY(0); }
+    94%           { transform: rotate(0deg) translateY(3px); }
+    97%           { transform: rotate(0deg) translateY(-1px); }
+}
+/* Stagger the wiggle on different cards so they don't all bounce in sync */
+.resume .my-skill .content-right .card:nth-child(2) .btn.collapsed::after { animation-delay: 0.4s; }
+.resume .my-skill .content-right .card:nth-child(3) .btn.collapsed::after { animation-delay: 0.8s; }
+.resume .my-skill .content-right .card:nth-child(4) .btn.collapsed::after { animation-delay: 1.2s; }
+/* Subtle border-left accent on hover/active */
+.resume .my-skill .content-right .card {
+    border-left: 2px solid transparent !important;
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+.resume .my-skill .content-right .card:hover {
+    border-left-color: #24FE41 !important;
+}
+.resume .my-skill .content-right .card:has(.btn:not(.collapsed)) {
+    border-left-color: #7C5CFF !important;
+    background: rgba(124, 92, 255, 0.04);
+}
+@media (max-width: 576px) {
+    .skills-hint { font-size: 10.5px; padding: 5px 12px; }
+}
+/* ============================================
+   Resume Timeline — Collapsible entries
+   (companies hidden until user clicks)
+   ============================================ */
+.resume .timeline > li {
+    cursor: pointer;
+    user-select: none;
+}
+.resume .timeline > li h4 {
+    display: flex;
+    align-items: center;
+    padding-right: 28px;
+    margin-bottom: 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+.resume .timeline > li h4::after {
+    content: "\f078"; /* fa-chevron-down */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-left: auto;
+    font-size: 11px;
+    color: #7C5CFF;
+    transition: transform 0.4s cubic-bezier(.22,1,.36,1), color 0.3s ease;
+    transform: rotate(0deg);
+    animation: chevronWiggle 2.8s ease-in-out infinite;
+}
+.resume .timeline > li:nth-child(2) h4::after { animation-delay: 0.4s; }
+.resume .timeline > li:nth-child(3) h4::after { animation-delay: 0.8s; }
+.resume .timeline > li:nth-child(4) h4::after { animation-delay: 1.2s; }
+.resume .timeline > li.expanded h4 {
+    color: #24FE41;
+}
+.resume .timeline > li.expanded h4::after {
+    transform: rotate(-180deg);
+    color: #24FE41;
+    animation: none;
+}
+/* Hide the company/duration span by default — reveal when expanded */
+.resume .timeline > li > span {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 0;
+    transition: max-height 0.45s cubic-bezier(.22,1,.36,1),
+                opacity 0.35s ease,
+                margin-top 0.35s ease;
+}
+.resume .timeline > li.expanded > span {
+    max-height: 80px;
+    opacity: 1;
+    margin-top: 6px;
+}
+/* ============================================
+   Restrict collapsible timeline to Education only
+   (Experience always shows company names)
+   ============================================ */
+/* Remove the chevron + click cursor from generic timeline (Experience) */
+.resume .timeline > li {
+    cursor: default;
+    user-select: auto;
+}
+.resume .timeline > li h4 {
+    margin-bottom: 12px;
+    padding-right: 0;
+    display: block;
+}
+.resume .timeline > li h4::after { content: none !important; }
+/* Always show company names on the (Experience) timeline */
+.resume .timeline > li > span {
+    display: block;
+    max-height: none;
+    opacity: 1;
+    margin-top: 0;
+    overflow: visible;
+}
+/* Re-apply collapsible behavior ONLY to .timeline-collapsible (Education) */
+.resume .timeline-collapsible > li {
+    cursor: pointer;
+    user-select: none;
+}
+.resume .timeline-collapsible > li h4 {
+    display: flex;
+    align-items: center;
+    padding-right: 28px;
+    margin-bottom: 0;
+}
+.resume .timeline-collapsible > li h4::after {
+    content: "\f078" !important;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-left: auto;
+    font-size: 11px;
+    color: #7C5CFF;
+    transition: transform 0.4s cubic-bezier(.22,1,.36,1), color 0.3s ease;
+    transform: rotate(0deg);
+    animation: chevronWiggle 2.8s ease-in-out infinite;
+}
+.resume .timeline-collapsible > li:nth-child(2) h4::after { animation-delay: 0.4s; }
+.resume .timeline-collapsible > li:nth-child(3) h4::after { animation-delay: 0.8s; }
+.resume .timeline-collapsible > li.expanded h4 { color: #24FE41; }
+.resume .timeline-collapsible > li.expanded h4::after {
+    transform: rotate(-180deg);
+    color: #24FE41;
+    animation: none;
+}
+.resume .timeline-collapsible > li > span {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 0;
+    transition: max-height 0.45s cubic-bezier(.22,1,.36,1),
+                opacity 0.35s ease,
+                margin-top 0.35s ease;
+}
+.resume .timeline-collapsible > li.expanded > span {
+    max-height: 80px;
+    opacity: 1;
+    margin-top: 6px;
+}
+
+/* ============================================
+   RESPONSIVE FIX — Mobile & Tablet Audit
+   320px / 768px / 1440px
+   ============================================ */
+
+/* --- Global overflow prevention --- */
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+.container {
+    max-width: 100%;
+}
+
+/* --- Fix the typed-text letter-spacing: 20em bug (line ~312) --- */
+.typed-text {
+    letter-spacing: 0.5px !important;
+}
+
+/* --- Tablet (768px) --- */
+@media (max-width: 768px) {
+    .box-content {
+        padding: 24px 18px;
+    }
+    .box-content:hover {
+        transform: none; /* disable lift on touch devices */
+    }
+
+    /* Intro section */
+    .home-intro .intro-content .intro-caption {
+        position: relative;
+        top: auto;
+        transform: none;
+    }
+    .intro-styling {
+        padding-right: 0 !important;
+        font-size: 13px;
+    }
+    .home-intro .intro-content .intro-image img {
+        max-width: 250px;
+        margin: 0 auto;
+        display: block;
+    }
+
+    /* Navbar */
+    .navbar {
+        padding: 8px 15px;
+    }
+    .navbar .navbar-brand h2 {
+        font-size: 24px;
+    }
+
+    /* Resume */
+    .resume .title-resume h2 {
+        font-size: 24px;
+    }
+    .title-resume h2 {
+        font-size: 24px !important;
+    }
+    .stat-num {
+        font-size: 36px !important;
+    }
+    .resume-stats {
+        max-width: 100%;
+    }
+
+    /* Contact */
+    .contact .content-left h2 {
+        font-size: 32px;
+    }
+
+    /* Portfolio */
+    .portfolio .row .col-md-4 {
+        padding: 8px;
+    }
+
+    /* Blog / Projects */
+    .blog .content .blog-title h4 {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    /* Social icons */
+    .social-icons {
+        margin-left: 0;
+        margin-top: 15px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .social-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    /* Game */
+    #game-board {
+        height: 300px;
+    }
+}
+
+/* --- Small mobile (480px and below) --- */
+@media (max-width: 480px) {
+    .box-content {
+        padding: 18px 12px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+    h3 {
+        font-size: 22px;
+    }
+
+    .section-title h3 {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    /* Intro */
+    .home-intro .intro-content .intro-caption span.hello-text {
+        font-size: 18px;
+    }
+    .typed-text {
+        font-size: 22px !important;
+    }
+    .intro-styling {
+        padding-right: 0 !important;
+        font-size: 12px;
+        line-height: 20px;
+    }
+    .button {
+        margin-top: 20px;
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    /* Navbar */
+    .navbar {
+        margin: 10px 0;
+        padding: 8px 10px;
+    }
+    .navbar .navbar-brand h2 {
+        font-size: 20px;
+    }
+
+    /* Resume */
+    .resume.segments {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+    .resume .title-resume h2 {
+        font-size: 20px !important;
+    }
+    .resume .title-resume h3 {
+        font-size: 16px;
+    }
+    .stat-num {
+        font-size: 32px !important;
+    }
+    .resume .timeline > li h4 {
+        font-size: 16px;
+    }
+    .resume .timeline > li span {
+        font-size: 12px;
+    }
+    .resume .my-skill .content-right .card .card-header h2 .btn {
+        font-size: 14px !important;
+        padding: 6px 8px !important;
+    }
+    .resume .my-skill .content-right .skill-title span {
+        font-size: 13px;
+    }
+
+    /* Contact */
+    .contact .content-left h2 {
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+    .contact .content-right .row {
+        margin-bottom: 15px;
+    }
+
+    /* Portfolio filter */
+    .portfolio .portfolio-filter-menu ul li {
+        margin: 4px 6px;
+        font-size: 12px;
+    }
+    .portfolio .content-image .portfolio-caption {
+        left: 8px;
+        bottom: 8px;
+        right: 8px;
+    }
+    .portfolio .content-image .portfolio-caption .title h4 {
+        font-size: 14px;
+        line-height: 18px;
+    }
+    .figma-link {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+    /* Blog / Projects */
+    .blog .content .blog-title {
+        padding: 12px;
+    }
+    .blog .content .blog-title h4 {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    /* Game */
+    #game-board {
+        height: 250px;
+    }
+    .game .game-stats {
+        gap: 12px;
+    }
+    .game .game-stats .stat {
+        padding: 8px 14px;
+        min-width: 70px;
+        font-size: 16px;
+    }
+
+    /* Footer */
+    .footer .box-content {
+        padding: 15px 10px;
+    }
+}
+
+/* --- Extra-small (320px) --- */
+@media (max-width: 360px) {
+    .box-content {
+        padding: 14px 10px;
+    }
+
+    .navbar .navbar-brand h2 {
+        font-size: 18px;
+    }
+
+    .home-intro .intro-content .intro-caption span.hello-text {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    .typed-text {
+        font-size: 18px !important;
+    }
+    .typed-text-container {
+        min-height: 30px;
+    }
+    .intro-styling {
+        font-size: 11px;
+        line-height: 18px;
+    }
+
+    .section-title h3 {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .stat-num {
+        font-size: 28px !important;
+    }
+    .stat-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .resume .title-resume h2 {
+        font-size: 18px !important;
+    }
+    .resume .timeline > li h4 {
+        font-size: 14px;
+    }
+
+    .contact .content-left h2 {
+        font-size: 22px;
+    }
+
+    /* Stack contact form fields vertically */
+    .contact .content-right .row .col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .portfolio .portfolio-filter-menu ul li {
+        font-size: 11px;
+        margin: 3px 4px;
+    }
+
+    .blog .content .blog-title h4 {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .game .game-stats .stat {
+        min-width: 60px;
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+    #game-board {
+        height: 220px;
+    }
+}
+
+/* --- Ensure images never overflow --- */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Fix portfolio grid on tablet (2 columns instead of 3) --- */
+@media (min-width: 576px) and (max-width: 991px) {
+    .portfolio .col-md-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* --- Fix portfolio grid on small mobile (1 column) --- */
+@media (max-width: 575px) {
+    .portfolio .col-md-4,
+    .portfolio .col-sm-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .portfolio .content-image {
+        padding-bottom: 80%;
+    }
+}
+
+/* --- Blog projects: stack on mobile --- */
+@media (max-width: 767px) {
+    .blog .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .blog .content {
+        height: auto;
+    }
+}
+
